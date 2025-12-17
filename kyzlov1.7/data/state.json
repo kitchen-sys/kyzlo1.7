@@ -1,0 +1,27 @@
+{
+  "base_stable": "USDC",
+  "global_tick_count": 0,
+  "rsi_streams": {},
+  "position": {
+    "in_position": false,
+    "position_asset": "SOL",
+    "entry_time": 1765914431.252936,
+    "entry_cost_base": 10.0,
+    "position_qty": 10.0,
+    "entry_tx": null
+  },
+  "counters": {
+    "consecutive_losses": 0,
+    "consecutive_failures": 0,
+    "daily_trade_count": 0,
+    "daily_pnl_base": 0.0,
+    "last_nav_base": 0.0,
+    "last_nav_checkpoint": null,
+    "day_start_nav": 0.0
+  },
+  "kill_switch": {
+    "active": false,
+    "reason": null,
+    "paused_until": null
+  }
+}

@@ -1,0 +1,5 @@
+{"event_type": "TEST_EVENT", "nav_base": 123.45, "reason": "unit_test", "details": null, "ts": "2025-12-16T18:17:49Z"}
+{"event_type": "HEALTHCHECK_RESULT", "nav_base": null, "reason": null, "details": {"source": "helius", "ok": false, "latency_ms": null, "error": "no_helius_client", "consecutive_failures": 1, "active_candles_source": "helius"}, "ts": "2025-12-17T20:47:18Z"}
+{"event_type": "HEALTHCHECK_RESULT", "nav_base": null, "reason": null, "details": {"source": "jupiter", "ok": false, "latency_ms": 84, "error": "invalid_price_response", "consecutive_failures": 1, "active_candles_source": "helius"}, "ts": "2025-12-17T20:47:18Z"}
+{"event_type": "HEALTHCHECK_RESULT", "nav_base": null, "reason": null, "details": {"source": "helius", "ok": false, "latency_ms": null, "error": "no_helius_client", "consecutive_failures": 1, "active_candles_source": "helius"}, "ts": "2025-12-17T20:47:28Z"}
+{"event_type": "HEALTHCHECK_RESULT", "nav_base": null, "reason": null, "details": {"source": "jupiter", "ok": false, "latency_ms": 234, "error": "invalid_price_response", "consecutive_failures": 1, "active_candles_source": "helius"}, "ts": "2025-12-17T20:47:28Z"}

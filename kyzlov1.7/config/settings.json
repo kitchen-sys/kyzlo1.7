@@ -1,0 +1,118 @@
+{
+  "bot_identity": {
+    "wallet_name": "walletA",
+    "base_stable": "USDC",
+    "keypair_path": "",
+    "wallet_pubkey": ""
+  },
+  "trading": {
+    "enabled_symbols": ["SOL", "JUP"],
+    "use_token_tiers": true,
+    "tier_sizing_multipliers": {
+      "A": 1.0,
+      "B": 0.5
+    }
+  },
+  "timing": {
+    "timeframe_seconds": 300,
+    "loop_sleep_seconds": 10,
+    "quote_refresh_seconds": 20
+  },
+  "helius": {
+    "ohlc_url": "https://api.helius.xyz/v0/ohlc",
+    "api_key": ""
+  },
+  "data_sources": {
+    "primary_candles": "helius",
+    "fallback_candles": "jupiter",
+    "healthcheck_interval_seconds": 60,
+    "max_consecutive_source_failures": 3,
+    "recovery_successes_to_restore": 2,
+    "sticky_fallback": true
+  },
+  "routing": {
+    "max_hops": 3,
+    "prefer_fewer_hops_if_within_bps": 5,
+    "stable_deviation_guard_bps": 20
+  },
+  "execution": {
+    "max_slippage_bps": 30,
+    "timeout_seconds": 30,
+    "max_attempts": 4,
+    "backoff_seconds": [1, 2, 4, 8]
+  },
+  "schedule": {
+    "timezone": "America/New_York",
+    "switches": [
+      { "from": "22:00", "to": "07:00", "profile": "ASIA_MR" },
+      { "from": "07:00", "to": "22:00", "profile": "USA_RSI" }
+    ]
+  },
+  "profiles": {
+    "ASIA_MR": {
+      "strategy": { "type": "mean_reversion" },
+      "indicator": {
+        "rsi_period": 14,
+        "warmup_ticks": 70
+      },
+      "entry": {
+        "max_open_positions": 2,
+        "min_expected_edge_bps": 10,
+        "max_plays_per_session": 3,
+        "max_positions_per_symbol": 1,
+        "position_size": {
+          "mode": "conservative",
+          "size_multiplier": 0.6
+        },
+        "mr": {
+          "lookback_ticks": 36,
+          "min_deviation_bps": 45,
+          "confirm_reversion_ticks": 2
+        }
+      },
+      "exit": {
+        "profit_targets_pct": [0.0015, 0.0022],
+        "tp1_window_seconds": 2400,
+        "time_stop_seconds": 4800,
+        "forced_exit_counts_as_forced": true
+      },
+      "risk": {
+        "max_consecutive_losses": 2,
+        "max_consecutive_failures": 3,
+        "daily_max_drawdown_pct": 5.0,
+        "pause_seconds_on_trip": 3600,
+        "max_trade_count_per_day": 12,
+        "disable_buys_after_forced_loss_count": 2
+      }
+    },
+    "USA_RSI": {
+      "strategy": { "type": "rsi_scalp" },
+      "indicator": {
+        "rsi_period": 14,
+        "warmup_ticks": 42
+      },
+      "entry": {
+        "entry_rsi": 25,
+        "max_open_positions": 2,
+        "min_expected_edge_bps": 8,
+        "max_positions_per_symbol": 1,
+        "rsi_confirm": {
+          "mode": "two_consecutive",
+          "consecutive_ticks": 2
+        }
+      },
+      "exit": {
+        "profit_target_usd": 0.35,
+        "profit_window_seconds": 600,
+        "hard_force_sell_seconds": 1080
+      },
+      "risk": {
+        "max_consecutive_losses": 3,
+        "max_consecutive_failures": 3,
+        "daily_max_drawdown_pct": 5.0,
+        "pause_seconds_on_trip": 3600,
+        "max_trade_count_per_day": 50
+      }
+    }
+  }
+}
